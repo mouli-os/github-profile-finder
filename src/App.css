@@ -1,0 +1,117 @@
+
+.app {
+  min-height: 100vh;
+  background: #0d1117;
+  color: white;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  border-bottom: 1px solid #30363d;
+}
+
+.navbar h2 {
+  color: #58a6ff;
+  font-size: 25px;
+}
+
+.navbar span {
+  color: #8b949e;
+}
+
+.hero {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.hero-content {
+  max-width: 750px;
+  width: 100%;
+}
+
+.tagline {
+  color: #58a6ff;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 6vw, 65px);
+  margin: 25px 0;
+}
+
+.hero h1 span {
+  color: #58a6ff;
+}
+
+.description {
+  color: #8b949e;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin: 35px auto 15px;
+  max-width: 550px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #30363d;
+  background: #161b22;
+  color: white;
+  font-size: 15px;
+}
+
+.search-box button {
+  padding: 15px 25px;
+  background: #238636;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.search-box button:hover {
+  background: #2ea043;
+}
+
+.hint {
+  color: #8b949e;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8b949e;
+  border-top: 1px solid #30363d;
+}
+
+@media (max-width: 600px) {
+  .navbar span {
+    font-size: 12px;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box button {
+    width: 100%;
+  }
+}
+
