@@ -1,36 +1,57 @@
 # GitFinder
 
-GitFinder is a GitHub Profile Explorer built using React, Node.js, and Express. It allows users to explore GitHub profiles, analyze repositories, and compare developers through an interactive interface.
+GitFinder is a web application built with React and Node.js that allows users to search GitHub profiles, explore public repositories, analyze repository statistics, and compare GitHub users through a clean and responsive interface.
+
+The application uses the GitHub REST API to retrieve profile and repository information.
 
 ## Features
 
-- **GitHub Profile Search:** Search for GitHub users by username.
-- **Profile Overview:** View profile pictures, names, bios, followers, following, and public repository counts.
-- **Repository Explorer:** Browse public repositories with descriptions, programming languages, stars, and forks.
-- **Repository Pagination:** Load repositories six at a time.
-- **Repository Search and Filter:** Search repositories by name and filter by programming language.
-- **Repository Sorting:** Sort repositories by recently updated, stars, or alphabetical order.
-- **Repository Analytics:** View loaded repository counts, total stars, total forks, and programming language distribution.
-- **Profile Comparison:** Compare two GitHub developers using profile statistics and repository information.
-- **Responsive Interface:** Use GitFinder on desktop and mobile devices.
+### GitHub Profile Search
+- Search GitHub users by username.
+- View profile avatar, name, username, and bio.
+- Display location, followers, and following.
+- View public repository count.
+- Visit the original GitHub profile.
+
+### Repository Explorer
+- Explore public repositories of a GitHub user.
+- View repository descriptions and programming languages.
+- Check repository stars and forks.
+- Search repositories by name.
+- Filter repositories by programming language.
+- Sort repositories by recently updated, stars, or alphabetical order.
+- Load additional repositories using pagination.
+
+### Repository Analytics
+- View the number of loaded repositories.
+- Analyze total stars and forks.
+- Identify the most-starred repository.
+- Visualize programming language distribution.
+
+### Profile Comparison
+- Search and compare two GitHub profiles.
+- Compare followers, following, and public repositories.
+- Compare repository statistics, stars, and forks.
+
+### Additional Features
+- Responsive user interface.
+- Loading and error handling.
+- Backend API integration.
+- Secure environment variable configuration.
 
 ## Screenshots
 
-### 1. GitHub Profile Search
+### Profile Search
+![GitFinder Profile Search](screenshots/profile-search.png)
 
-![GitHub Profile Search](screenshots/profile-search.png)
+### Repository Explorer
+![GitFinder Repositories](screenshots/repositories.png)
 
-### 2. Repository Explorer
+### Repository Analytics
+![GitFinder Analytics](screenshots/analytics.png)
 
-![Repository Explorer](screenshots/repositories.png)
-
-### 3. Repository Analytics
-
-![Repository Analytics](screenshots/analytics.png)
-
-### 4. GitHub Profile Comparison
-
-![GitHub Profile Comparison](screenshots/comparison.png)
+### Profile Comparison
+![GitFinder Comparison](screenshots/comparison.png)
 
 ## Tech Stack
 
@@ -38,12 +59,17 @@ GitFinder is a GitHub Profile Explorer built using React, Node.js, and Express. 
 - React.js
 - Vite
 - JavaScript
-- CSS
+- CSS3
 
 **Backend**
 - Node.js
 - Express.js
 - GitHub REST API
+
+**Tools**
+- Git and GitHub
+- VS Code
+- npm
 
 ## Project Structure
 
@@ -51,6 +77,7 @@ GitFinder is a GitHub Profile Explorer built using React, Node.js, and Express. 
 github-profile-finder/
 │
 ├── public/
+│
 ├── screenshots/
 │   ├── profile-search.png
 │   ├── repositories.png
@@ -58,8 +85,9 @@ github-profile-finder/
 │   └── comparison.png
 │
 ├── server/
-│   ├── .env
+│   ├── .env.example
 │   ├── .gitignore
+│   ├── package-lock.json
 │   ├── package.json
 │   └── server.js
 │
@@ -74,111 +102,157 @@ github-profile-finder/
 ├── index.html
 ├── package.json
 ├── vite.config.js
-└── README.md
+├── README.md
+└── CONTRIBUTING.md
 ```
 
 ## Getting Started
 
-Follow these steps to run GitFinder locally.
+Follow these instructions to run GitFinder locally.
 
-### 1. Clone the repository
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js
+- npm
+- Git
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/mouli-os/github-profile-finder.git
 ```
 
-### 2. Navigate to the project
+Navigate to the project directory:
 
 ```bash
 cd github-profile-finder
 ```
 
-### 3. Install frontend dependencies
+### 2. Install Frontend Dependencies
+
+From the root project directory, run:
 
 ```bash
 npm install
 ```
 
-### 4. Configure the backend
+### 3. Install Backend Dependencies
 
-Open a new terminal and navigate to the server folder:
+Navigate to the server folder:
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file inside the `server` folder:
+### 4. Configure Environment Variables
+
+Inside the `server` folder, create your local `.env` file from the example:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Open the `.env` file and add your own GitHub Personal Access Token:
 
 ```env
 PORT=5000
 GITHUB_TOKEN=your_github_personal_access_token
 ```
 
-Replace the placeholder with your own GitHub Personal Access Token.
+Never upload your actual `.env` file or share your GitHub token publicly.
 
-**Important:** Never share your token or commit your `.env` file to GitHub.
+### 5. Start the Backend Server
 
-### 5. Start the backend
+From the `server` directory, run:
 
 ```bash
 npm run dev
 ```
 
-The backend runs at:
+The backend server will run at:
 
 ```text
 http://localhost:5000
 ```
 
-### 6. Start the frontend
+### 6. Start the Frontend
 
-Open another terminal in the project root:
+Open a second terminal and navigate to the root project directory:
 
 ```bash
+cd github-profile-finder
 npm run dev
 ```
 
-Open the local URL displayed by Vite, usually:
+Open the application in your browser:
 
 ```text
 http://localhost:5173
 ```
 
-## GitHub API
+## API Integration
 
-GitFinder uses the GitHub REST API to retrieve public profile and repository information.
+GitFinder uses the GitHub REST API to retrieve public user and repository information.
 
-An authenticated GitHub token is configured on the backend to increase the available API rate limit.
+The backend provides an API endpoint:
+
+```http
+GET /api/github/users/:username?page=1
+```
+
+The endpoint retrieves:
+- GitHub user profile information.
+- Repository information.
+- Paginated repository results.
+
+The backend communicates with the GitHub API and sends the required data to the frontend.
+
+## Security
+
+- GitHub tokens are stored in environment variables.
+- The `.env` file is excluded from Git tracking.
+- The repository includes `.env.example` with placeholder configuration.
+- Never commit API tokens, passwords, or other private credentials.
 
 ## Future Improvements
 
-- GitHub contribution activity visualization.
-- Advanced repository analytics.
-- Better comparison charts.
-- Deployment and production configuration.
-- Additional developer insights.
+Potential improvements include:
+
+- Dark and light theme support.
+- Advanced repository filtering.
+- More detailed profile analytics.
+- Improved accessibility.
+- Automated testing.
+- Additional comparison features.
 
 ## Contributing
 
 Contributions are welcome!
 
-If you would like to improve GitFinder:
+If you would like to contribute:
 
 1. Fork this repository.
 2. Create a new branch.
 3. Make your changes.
-4. Test your changes locally.
-5. Submit a pull request with a clear description.
+4. Test your changes.
+5. Submit a pull request.
 
-Please make sure your changes are useful, tested, and well documented.
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting contributions.
+
+You can also open an issue to report bugs or suggest new features.
 
 ## Author
 
 **Mouli Saxena**
 
-GitHub: https://github.com/mouli-os
+- GitHub: [@mouli-os](https://github.com/mouli-os)
+- Project Repository: [GitFinder](https://github.com/mouli-os/github-profile-finder)
 
 ---
 
-Built with React, Node.js, Express, and the GitHub REST API.
+If you find this project useful, consider giving the repository a star.
+
+**Built with React, Node.js, and the GitHub REST API.**
