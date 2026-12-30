@@ -2,7 +2,7 @@
 import { useState, useMemo } from 'react'
 import './App.css'
 
-const API_URL = 'http://localhost:5000'
+const API_URL = 'https://github-profile-finder-1n7g.onrender.com'
 
 function App() {
   // Main profile states
