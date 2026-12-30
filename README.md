@@ -1,8 +1,18 @@
 # GitFinder
 
-GitFinder is a web application built with React and Node.js that allows users to search GitHub profiles, explore public repositories, analyze repository statistics, and compare GitHub users through a clean and responsive interface.
+**Explore GitHub profiles, repositories, repository analytics, and compare GitHub developers.**
+
+GitFinder is a full-stack web application built with React and Node.js that allows users to search GitHub profiles, explore public repositories, analyze repository statistics, and compare GitHub users through a clean and responsive interface.
 
 The application uses the GitHub REST API to retrieve profile and repository information.
+
+## Live Demo
+
+**[Open GitFinder](https://github-profile-finder-1-mpoy.onrender.com)**
+
+Frontend: https://github-profile-finder-1-mpoy.onrender.com
+
+Backend: https://github-profile-finder-1n7g.onrender.com
 
 ## Features
 
@@ -14,12 +24,12 @@ The application uses the GitHub REST API to retrieve profile and repository info
 - Visit the original GitHub profile.
 
 ### Repository Explorer
-- Explore public repositories of a GitHub user.
+- Explore public repositories.
 - View repository descriptions and programming languages.
 - Check repository stars and forks.
 - Search repositories by name.
 - Filter repositories by programming language.
-- Sort repositories by recently updated, stars, or alphabetical order.
+- Sort by recently updated, stars, or alphabetical order.
 - Load additional repositories using pagination.
 
 ### Repository Analytics
@@ -35,7 +45,7 @@ The application uses the GitHub REST API to retrieve profile and repository info
 
 ### Additional Features
 - Responsive user interface.
-- Loading and error handling.
+- Loading skeletons and error handling.
 - Backend API integration.
 - Secure environment variable configuration.
 
@@ -75,35 +85,23 @@ The application uses the GitHub REST API to retrieve profile and repository info
 
 ```text
 github-profile-finder/
-│
 ├── public/
-│
 ├── screenshots/
-│   ├── profile-search.png
-│   ├── repositories.png
-│   ├── analytics.png
-│   └── comparison.png
-│
 ├── server/
 │   ├── .env.example
 │   ├── .gitignore
-│   ├── package-lock.json
 │   ├── package.json
 │   └── server.js
-│
 ├── src/
-│   ├── assets/
 │   ├── App.jsx
 │   ├── App.css
 │   ├── index.css
 │   └── main.jsx
-│
 ├── .gitignore
-├── index.html
-├── package.json
-├── vite.config.js
+├── CONTRIBUTING.md
 ├── README.md
-└── CONTRIBUTING.md
+├── package.json
+└── vite.config.js
 ```
 
 ## Getting Started
@@ -111,9 +109,6 @@ github-profile-finder/
 Follow these instructions to run GitFinder locally.
 
 ### Prerequisites
-
-Make sure you have installed:
-
 - Node.js
 - npm
 - Git
@@ -122,25 +117,16 @@ Make sure you have installed:
 
 ```bash
 git clone https://github.com/mouli-os/github-profile-finder.git
-```
-
-Navigate to the project directory:
-
-```bash
 cd github-profile-finder
 ```
 
 ### 2. Install Frontend Dependencies
-
-From the root project directory, run:
 
 ```bash
 npm install
 ```
 
 ### 3. Install Backend Dependencies
-
-Navigate to the server folder:
 
 ```bash
 cd server
@@ -149,13 +135,13 @@ npm install
 
 ### 4. Configure Environment Variables
 
-Inside the `server` folder, create your local `.env` file from the example:
+Create a local `.env` file inside the `server` folder:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Open the `.env` file and add your own GitHub Personal Access Token:
+Add your own GitHub Personal Access Token:
 
 ```env
 PORT=5000
@@ -166,38 +152,34 @@ Never upload your actual `.env` file or share your GitHub token publicly.
 
 ### 5. Start the Backend Server
 
-From the `server` directory, run:
+From the server directory:
 
 ```bash
 npm run dev
 ```
 
-The backend server will run at:
+Backend URL:
 
-```text
-http://localhost:5000
-```
+`http://localhost:5000`
 
 ### 6. Start the Frontend
 
-Open a second terminal and navigate to the root project directory:
+Open a second terminal and navigate to the project root:
 
 ```bash
 cd github-profile-finder
 npm run dev
 ```
 
-Open the application in your browser:
+Frontend URL:
 
-```text
-http://localhost:5173
-```
+`http://localhost:5173`
 
 ## API Integration
 
 GitFinder uses the GitHub REST API to retrieve public user and repository information.
 
-The backend provides an API endpoint:
+Backend endpoint:
 
 ```http
 GET /api/github/users/:username?page=1
@@ -208,8 +190,6 @@ The endpoint retrieves:
 - Repository information.
 - Paginated repository results.
 
-The backend communicates with the GitHub API and sends the required data to the frontend.
-
 ## Security
 
 - GitHub tokens are stored in environment variables.
@@ -218,8 +198,6 @@ The backend communicates with the GitHub API and sends the required data to the 
 - Never commit API tokens, passwords, or other private credentials.
 
 ## Future Improvements
-
-Potential improvements include:
 
 - Dark and light theme support.
 - Advanced repository filtering.
@@ -232,8 +210,6 @@ Potential improvements include:
 
 Contributions are welcome!
 
-If you would like to contribute:
-
 1. Fork this repository.
 2. Create a new branch.
 3. Make your changes.
@@ -242,17 +218,17 @@ If you would like to contribute:
 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting contributions.
 
-You can also open an issue to report bugs or suggest new features.
+You can also open an issue to report bugs or suggest improvements.
 
 ## Author
 
 **Mouli Saxena**
 
 - GitHub: [@mouli-os](https://github.com/mouli-os)
-- Project Repository: [GitFinder](https://github.com/mouli-os/github-profile-finder)
-
----
+- Project: [GitFinder](https://github.com/mouli-os/github-profile-finder)
 
 If you find this project useful, consider giving the repository a star.
 
-**Built with React, Node.js, and the GitHub REST API.**
+---
+
+Built with React, Node.js, and the GitHub REST API.
